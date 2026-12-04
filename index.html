@@ -103,10 +103,17 @@
       <div class="pip-banner">
         <button id="btn-toggle-pip" class="pip-launch-btn" type="button">🖼️ 時計横ミニ小窓 (PiP) を表示</button>
         <div class="skin-pill-row">
+          <button class="skin-pill" data-skin="CAPSULE" type="button">⏱時計ピル</button>
           <button class="skin-pill" data-skin="QUAD" type="button">稼働+休憩</button>
           <button class="skin-pill" data-skin="MINIMAL" type="button">スリム</button>
           <button class="skin-pill" data-skin="DUAL" type="button">並列</button>
           <button class="skin-pill" data-skin="GAUGE" type="button">目標リング</button>
+        </div>
+        <div class="skin-pill-row" id="capsule-metric-row">
+          <span style="font-size:11px;color:var(--muted);align-self:center;margin-right:2px;">ピル表示:</span>
+          <button class="skin-pill" data-cap-metric="LAP" type="button">ラップ/休憩</button>
+          <button class="skin-pill" data-cap-metric="DAILY_WORK" type="button">本日総稼働</button>
+          <button class="skin-pill" data-cap-metric="TOTAL" type="button">総計測</button>
         </div>
         <label class="switch-row" style="cursor:pointer;padding-top:2px;">
           <span style="font-size:11px;font-weight:700;">小窓ボタンで ⏮休憩切替・⏭ラップ0 を操作する</span>
@@ -263,7 +270,8 @@
 
       <div class="card setting-group">
         <div style="font-weight:700;font-size:14px;">小窓HUDデザインスキン</div>
-        <label class="radio-row"><input type="radio" name="pip-skin" value="QUAD" /><div><div class="radio-title">稼働・休憩フルボードHUD（推奨）</div><div class="radio-desc">小窓の中に現在ラップ/休憩・総計測・本日稼働・休憩合計・その他を全表示</div></div></label>
+        <label class="radio-row"><input type="radio" name="pip-skin" value="CAPSULE" /><div><div class="radio-title">時計ピル型 (⏱ 5:13:02)（推奨）</div><div class="radio-desc">Android純正ステータスバーチップ風の超シンプルカプセル表示</div></div></label>
+        <label class="radio-row"><input type="radio" name="pip-skin" value="QUAD" /><div><div class="radio-title">稼働・休憩フルボードHUD</div><div class="radio-desc">小窓の中に現在ラップ/休憩・総計測・本日稼働・休憩合計・その他を全表示</div></div></label>
         <label class="radio-row"><input type="radio" name="pip-skin" value="MINIMAL" /><div><div class="radio-title">スリム時計横HUD</div><div class="radio-desc">大きいラップ表示＋下部に総計測・本日稼働・休憩合計</div></div></label>
         <label class="radio-row"><input type="radio" name="pip-skin" value="DUAL" /><div><div class="radio-title">ラップ＆総計測 並列HUD</div><div class="radio-desc">左に現在ラップ(0起点)、右に総計測(継続)、下部に稼働・休憩・その他</div></div></label>
         <label class="radio-row"><input type="radio" name="pip-skin" value="GAUGE" /><div><div class="radio-title">目標達成リングHUD</div><div class="radio-desc">左に1日目標リング、右にラップ・総計測・休憩合計を表示</div></div></label>

@@ -60,7 +60,7 @@
       ctx.lineWidth = 4;
       ctx.strokeRect(2, 2, w - 4, h - 4);
 
-      const skin = settings.pipSkin || 'QUAD';
+      const skin = settings.pipSkin || 'CAPSULE';
       const lapStr = E.formatCompactTime(snap.currentLapElapsedMs);
       const totalStr = E.formatCompactTime(snap.totalSessionElapsedMs);
       const workStr = E.formatCompactTime(todaySummary.totalWorkMs);
@@ -68,6 +68,69 @@
       const otherStr = E.formatCompactTime(todaySummary.totalOtherMs);
       const streakStr = E.formatCompactTime(snap.continuousWorkElapsedMs);
       const goalPct = Math.min(100, todaySummary.goalProgressPercent);
+
+      if (skin === 'CAPSULE') {
+        // Exact Android 16 Status-Bar Pill style: ( ⏱ 5:13:02 )
+        ctx.fillStyle = '#0b0f16';
+        ctx.fillRect(0, 0, w, h);
+
+        const pillW = w - 76;
+        const pillH = 264;
+        const pillX = (w - pillW) / 2;
+        const pillY = (h - pillH) / 2;
+        const radius = pillH / 2;
+        const borderCol = isBreak ? '#b45309' : (snap.isRunning ? '#3f444c' : '#2d3138');
+        drawRoundedRect(ctx, pillX, pillY, pillW, pillH, radius, '#141519', borderCol);
+
+        const metric = settings.pipCapsuleMetric || 'LAP';
+        const displayStr = metric === 'DAILY_WORK'
+          ? workStr
+          : (metric === 'TOTAL' ? totalStr : lapStr);
+
+        // Vector Stopwatch Icon (⏱) on the left inside capsule
+        const iconCol = isBreak ? '#fbbf24' : '#e8eaed';
+        const cy = pillY + pillH / 2 + 8;
+        const r = 46;
+        const icx = pillX + (displayStr.length >= 7 ? 128 : 158);
+
+        ctx.strokeStyle = iconCol;
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(icx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Top crown stem & cap
+        ctx.fillStyle = iconCol;
+        ctx.fillRect(icx - 17, cy - r - 20, 34, 10);
+        ctx.fillRect(icx - 6, cy - r - 12, 12, 12);
+
+        // 45 deg top-right pusher
+        ctx.save();
+        ctx.translate(icx + Math.cos(-Math.PI / 4) * (r + 8), cy + Math.sin(-Math.PI / 4) * (r + 8));
+        ctx.rotate(Math.PI / 4);
+        ctx.fillRect(-10, -5, 20, 10);
+        ctx.restore();
+
+        // Vertical hand inside dial
+        ctx.fillRect(icx - 5, cy - r + 16, 10, r - 10);
+
+        // Bold geometric sans readout matching screenshot
+        ctx.fillStyle = isBreak ? '#fde68a' : '#f1f3f4';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        const fontSize = displayStr.length >= 7 ? (w >= 900 ? 142 : 108) : (w >= 900 ? 156 : 124);
+        ctx.font = `700 ${fontSize}px Roboto, "Segoe UI", system-ui, sans-serif`;
+        ctx.fillText(displayStr, icx + r + 32, cy - 2);
+
+        // Subtle pause / mode indicator if paused
+        if (snap.isPaused) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = '700 24px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('⏸ 一時停止中', w / 2, h - 22);
+        }
+        return;
+      }
 
       // Header bar
       ctx.fillStyle = isBreak ? '#fde68a' : '#e2e8f0';

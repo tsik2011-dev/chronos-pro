@@ -28,7 +28,8 @@
     pipCoexistAudio: true,
     pipDisplayFormat: 'LAP_AND_TOTAL',
     pipAspect: 'SLIM',
-    pipSkin: 'QUAD',           // QUAD | MINIMAL | DUAL | GAUGE
+    pipSkin: 'CAPSULE',        // CAPSULE | QUAD | MINIMAL | DUAL | GAUGE
+    pipCapsuleMetric: 'LAP',   // LAP | DAILY_WORK | TOTAL
     dailyGoalMinutes: 360,     // 6 hours
     theme: 'navy',             // navy | oled | light
     hapticsEnabled: true,

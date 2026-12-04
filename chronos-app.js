@@ -533,6 +533,13 @@
     document.querySelectorAll('.skin-pill[data-skin]').forEach((b) => {
       b.classList.toggle('selected', b.getAttribute('data-skin') === s.pipSkin);
     });
+    document.querySelectorAll('.skin-pill[data-cap-metric]').forEach((b) => {
+      b.classList.toggle('selected', b.getAttribute('data-cap-metric') === (s.pipCapsuleMetric || 'LAP'));
+    });
+    const capMetricRow = document.getElementById('capsule-metric-row');
+    if (capMetricRow) {
+      capMetricRow.style.display = s.pipSkin === 'CAPSULE' ? 'flex' : 'none';
+    }
     document.querySelectorAll('.skin-pill[data-theme]').forEach((b) => {
       b.classList.toggle('selected', b.getAttribute('data-theme') === s.theme);
     });
@@ -753,6 +760,14 @@
     document.querySelectorAll('.skin-pill[data-skin]').forEach((b) => {
       b.addEventListener('click', () => {
         engine.updateSettings({ pipSkin: b.getAttribute('data-skin') });
+        renderSettings();
+        renderLive();
+      });
+    });
+
+    document.querySelectorAll('.skin-pill[data-cap-metric]').forEach((b) => {
+      b.addEventListener('click', () => {
+        engine.updateSettings({ pipCapsuleMetric: b.getAttribute('data-cap-metric') });
         renderSettings();
         renderLive();
       });
