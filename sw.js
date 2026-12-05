@@ -1,7 +1,8 @@
-const CACHE_NAME = 'chronos-pro-v2';
+const CACHE_NAME = 'chronos-pro-v3';
 const ASSETS = [
   './',
   './index.html',
+  './apk.html',
   './styles.css',
   './chronos-engine.js',
   './chronos-pip.js',
